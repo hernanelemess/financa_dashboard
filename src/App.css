@@ -1,0 +1,93 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", system-ui, sans-serif; background: #f8fafc; color: #1e293b; }
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #1e8a4b 0%, #051e63 60%, #98f540 100%);
+  color: white; padding: 20px 32px;
+  box-shadow: 0 4px 20px rgba(30,58,138,0.3);
+}
+.header-content { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.header-titulo { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.5px; }
+.header-sub { font-size: 0.85rem; opacity: 0.75; margin-top: 2px; }
+.header-badge { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+
+/* MAIN */
+.main { max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-direction: column; gap: 24px; }
+
+/* CARDS */
+.cards-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.card { border-radius: 16px; padding: 22px 24px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: transform .2s, box-shadow .2s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.card-titulo { font-size: 0.85rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+.card-icone { font-size: 1.4rem; font-weight: bold; }
+.card-valor { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.5px; }
+
+/* GRIDS */
+.graficos-grid-full { width: 100%; }
+.graficos-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+/* GRAFICO CARD */
+.grafico-card, .formulario-card {
+  background: white; border-radius: 16px; padding: 24px;
+  border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.grafico-titulo { font-size: 1rem; font-weight: 700; color: #1e293b; margin-bottom: 4px; }
+.grafico-subtitulo { font-size: 0.8rem; color: #94a3b8; margin-bottom: 16px; }
+
+/* FORMULÁRIO */
+.form { display: flex; flex-direction: column; gap: 14px; }
+.tipo-toggle { display: flex; gap: 8px; }
+.tipo-btn {
+  flex: 1; padding: 10px; border-radius: 10px; border: 2px solid #e2e8f0;
+  background: #f8fafc; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  transition: all .2s; color: #64748b;
+}
+.tipo-ativo-receita { background: #f0fdf4; border-color: #22c55e; color: #16a34a; }
+.tipo-ativo-despesa { background: #fef2f2; border-color: #ef4444; color: #dc2626; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 0.8rem; font-weight: 600; color: #475569; }
+.form-group input, .form-group select {
+  padding: 10px 12px; border-radius: 10px; border: 1.5px solid #e2e8f0;
+  font-size: 0.9rem; outline: none; transition: border-color .2s; background: white;
+}
+.form-group input:focus, .form-group select:focus { border-color: #3b82f6; }
+.form-erro { color: #ef4444; font-size: 0.82rem; }
+.btn-submit {
+  padding: 12px; border-radius: 10px; border: none; font-size: 0.95rem;
+  font-weight: 700; cursor: pointer; transition: opacity .2s, transform .1s;
+  color: white;
+}
+.btn-submit:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-receita { background: linear-gradient(135deg, #22c55e, #16a34a); }
+.btn-despesa { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+/* LISTA TRANSAÇÕES */
+.lista-transacoes { list-style: none; display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; }
+.transacao-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #f1f5f9; }
+.transacao-info { display: flex; align-items: center; gap: 10px; }
+.transacao-tipo { font-size: 1.2rem; font-weight: bold; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.transacao-tipo.receita { color: #16a34a; background: #dcfce7; }
+.transacao-tipo.despesa { color: #dc2626; background: #fee2e2; }
+.transacao-desc { font-size: 0.88rem; font-weight: 600; color: #1e293b; }
+.transacao-meta { font-size: 0.75rem; color: #94a3b8; margin-top: 2px; }
+.transacao-direita { display: flex; align-items: center; gap: 10px; }
+.transacao-valor { font-size: 0.9rem; font-weight: 700; }
+.transacao-valor.receita { color: #16a34a; }
+.transacao-valor.despesa { color: #dc2626; }
+.btn-remover { background: none; border: none; color: #cbd5e1; cursor: pointer; font-size: 0.85rem; padding: 4px 6px; border-radius: 6px; transition: color .2s, background .2s; }
+.btn-remover:hover { color: #ef4444; background: #fee2e2; }
+.vazio { color: #94a3b8; font-size: 0.88rem; text-align: center; padding: 20px 0; }
+
+/* FOOTER */
+.footer { text-align: center; padding: 20px; font-size: 0.8rem; color: #94a3b8; border-top: 1px solid #e2e8f0; margin-top: 16px; }
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .cards-grid { grid-template-columns: 1fr; }
+  .graficos-grid-2 { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .header-badge { display: none; }
+}
